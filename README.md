@@ -1,0 +1,172 @@
+# Blablaland Remake HTML5
+
+Blablaland, jouable directement dans le navigateur, sans Flash. Un remake technique non officiel du monde virtuel, reconstruit sur une stack web moderne, conçu et développé par **Phinolex**.
+
+*Unofficial fan-made technical showcase. Not affiliated with, endorsed by, or presented as an official Blablaland project.*
+
+![Le jeu dans le navigateur : la salle Accueil, le tchat, les smileys, l'inventaire et le classement sur un seul écran](media/screenshots/jeu-tableau-de-bord.webp)
+
+[Voir le jeu en mouvement](#jouable-directement-dans-le-navigateur) · [Les outils de création](#des-outils-de-création-intégrés) · [L'écosystème web](#un-écosystème-web-complet) · [Statut du projet](#statut)
+
+> **In English.** Blablaland Remake HTML5 is an unofficial fan remake of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server speaking the original binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. Playable in any modern browser, on desktop and phone, with no Flash and nothing to install. The source code is private; this repository documents the project.
+
+## Blablaland, mais sur une stack web moderne
+
+Blablaland était un monde virtuel en Flash : des salles illustrées, un avatar qu'on habille, un tchat en bulles au-dessus des têtes, des pouvoirs, des mini-jeux. Flash s'est arrêté, pas le jeu.
+
+Ce projet reprend le monde tel qu'il était et le réécrit pour le navigateur d'aujourd'hui. Le rendu passe par WebGL avec PixiJS, le client et le serveur sont en TypeScript, le protocole binaire d'origine a été reconstitué et vérifié octet par octet, et les décors des salles sont convertis une fois pour toutes au moment du build. À l'exécution, il n'y a ni Flash, ni émulateur, ni plugin : une page web.
+
+![Marcher, sauter et discuter dans une salle, capture en jeu](media/animations/jeu-accueil.gif)
+
+## Jouable directement dans le navigateur
+
+Une adresse, un pseudo, et on est dans la salle. Le même serveur sert le navigateur de bureau et le téléphone, avec des commandes tactiles sur ce dernier.
+
+Ce que le joueur retrouve :
+
+- les salles d'origine, à leur vraie taille, avec leurs décors animés, leurs passages et leurs téléporteurs ;
+- la physique du jeu : gravité, saut, nage dans l'eau, escalade sur les échelles, plateformes mobiles ;
+- le tchat de salle, les messages privés, les groupes, les bulles au-dessus des têtes et 15 packs de smileys ;
+- 677 personnages, chacun avec dix zones à colorier ;
+- 289 pouvoirs, avec leur objet, leur geste et leur durée ;
+- un cycle jour et nuit, la pluie, la neige, l'orage, le brouillard, et des évènements météo à l'échelle d'une salle (tornade, ouragan, tsunami) ;
+- 45 personnages non joueurs qui s'allument au survol et ouvrent un dialogue à pages ;
+- une carte du monde cliquable, une case par salle, qui sert aussi à retrouver ses amis.
+
+| | |
+|---|---|
+| ![Île Tortue en plein jour](media/screenshots/jeu-ile-tortue.webp) | ![Le Phare à la nuit tombée](media/screenshots/jeu-phare-nuit.webp) |
+| L'Île Tortue, de jour. | Le Phare, la nuit. Le cycle jour et nuit est calculé par le serveur, le même pour tout le monde. |
+| ![La carte du monde ouverte en jeu](media/screenshots/jeu-carte-du-monde.webp) | ![La Plage des 3 Parasols de nuit](media/screenshots/jeu-plage-nuit.webp) |
+| La carte du monde, ouverte depuis le jeu. | La Plage des 3 Parasols, sous les étoiles. |
+
+## Plus qu'un simple remake
+
+Reproduire Blablaland était le point de départ. La plus grande partie du travail est ce qui n'existait pas.
+
+**Une progression.** Un niveau et une route des trophées avec un coffre à chaque palier, des missions quotidiennes et hebdomadaires, des titres, des badges, une monnaie (les blabillions) et une boutique de personnages, de packs de smileys et de pouvoirs.
+
+**Des saisons et des classements.** Tous les trois mois, les classements des jeux repartent à zéro ; les totaux de toujours restent. Huit tableaux : niveau, blablas, forum, bataille navale, donjon, pyramide, arène, Fury.
+
+**Une vie sociale.** Amis, groupes de discussion, cadeaux envoyés depuis la salle, unions entre joueurs, échanges d'objets au comptoir ou à la machine, tombola. Chaque don et chaque échange passe par un registre.
+
+**Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
+
+![Une manche de Tic Tac Boom dans la salle Accueil : la syllabe imposée, le tour de jeu, les cœurs au-dessus des têtes](media/screenshots/jeu-tic-tac-boom.webp)
+
+**Une modération outillée.** Une console en jeu, le miroir des conversations des mini-jeux, les signalements et une liste noire par joueur.
+
+| | |
+|---|---|
+| ![Le tableau de quêtes](media/screenshots/site-missions.webp) | ![Les saisons](media/screenshots/site-saisons.webp) |
+| ![La boutique](media/screenshots/site-boutique.webp) | ![Les échanges](media/screenshots/site-echanges.webp) |
+
+## Des outils de création intégrés
+
+Le jeu n'est pas seulement joué, il est fabriqué. Dix-huit ateliers no-code, dans le site, écrivent les fichiers que le jeu relit sans redémarrer. Ce n'est pas un jeu avec un éditeur en bonus : c'est une chaîne de production de contenu.
+
+![Le Map Studio : la salle Accueil, ses calques, ses sorties vers les salles voisines](media/animations/studio-map.gif)
+
+**Le Map Studio.** On peint le sol, l'eau et les prises d'escalade au pinceau, on empile les décors en calques, on pose les sorties vers les salles voisines, les téléporteurs et les personnages, puis on teste dans le jeu en un clic. Les comportements (ce qui tue, ce qui pousse, ce qui téléporte, ce qui bouge sur une timeline) se règlent en phrases plutôt qu'en champs techniques.
+
+![Le Map Studio sur la salle Trésor](media/screenshots/studio-map-tresor.webp)
+
+**La carte du monde et les connexions.** Le plateau que les joueurs ouvrent en jeu se réorganise à la souris, une tuile par salle, un monde par onglet. Un graphe à part montre les 437 salles et leurs 1 054 passages, et signale en rouge les portes qui ne mènent nulle part.
+
+| | |
+|---|---|
+| ![L'éditeur de la carte du monde](media/screenshots/studio-carte-du-monde.webp) | ![Le graphe des connexions entre salles](media/screenshots/studio-connexions.webp) |
+
+**Les autres ateliers.** Un Skin Studio pour les 677 personnages, leurs zones de couleur et leurs poses animées. Un atelier de smileys, avec un calque animé par élément. Un éditeur de pouvoirs qui assemble un pouvoir en trois briques et traduit le résultat en clair. Un éditeur de personnages non joueurs et de leurs dialogues. Un éditeur de son, avec une bibliothèque, une table de mélange par salle et un curseur d'heure pour faire céder les cigales aux grillons. Et un atelier par système : mini-jeux, saisons, cadeaux, chaudron, spectacles, aéro, calendrier de l'avent, Battle Royale, Fury, nuit des monstres.
+
+| | |
+|---|---|
+| ![Le Skin Studio](media/screenshots/studio-skins.webp) | ![L'atelier de smileys](media/screenshots/studio-smileys.webp) |
+| ![L'éditeur de pouvoirs](media/screenshots/studio-pouvoirs.webp) | ![L'éditeur de personnages non joueurs](media/screenshots/studio-pnj.webp) |
+
+![L'accueil du studio et ses dix-huit ateliers](media/screenshots/studio-accueil.webp)
+
+## Un écosystème web complet
+
+Autour du jeu, un site : compte et connexion unique vers le jeu, profil avec une page personnelle à décorer, classements, forum, amis, boutique, missions, saisons, cadeaux, échanges, calendrier de l'avent, tournois, et une page qui publie ce que le projet coûte chaque mois.
+
+![Profil, classement et forum](media/animations/site-ecosysteme.gif)
+
+| | |
+|---|---|
+| ![La page d'accueil](media/screenshots/site-accueil-public.webp) | ![L'accueil une fois connecté](media/screenshots/site-accueil-connecte.webp) |
+| ![Le profil](media/screenshots/site-profil.webp) | ![Le classement](media/screenshots/site-classement.webp) |
+
+## Quelques chiffres
+
+Comptés sur les fichiers du projet le 28 août 2026.
+
+| | |
+|---|---|
+| 437 | salles, reliées par 1 054 passages |
+| 1 780 | décors animés, posés dans 247 salles |
+| 677 | personnages, dix zones de couleur chacun |
+| 289 | pouvoirs |
+| 15 | packs de smileys |
+| 45 | personnages non joueurs avec un dialogue |
+| 16 | mini-jeux, chacun avec son module côté serveur |
+| 18 | ateliers no-code |
+| 189 | fichiers de tests automatisés |
+| ≈ 450 000 | lignes de TypeScript et de Vue, hors dépendances et hors assets |
+
+Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](docs/inventaire.md).
+
+## Architecture
+
+```
+                      navigateur (bureau, téléphone)
+      ┌──────────────────────────────────────────────────────────┐
+      │  client de jeu            │  site                        │
+      │  PixiJS 8 · TypeScript    │  Nuxt 4 · Vue 3 · TypeScript │
+      │  rendu WebGL, tchat DOM   │  rendu serveur               │
+      └───────────┬───────────────┴───────────────┬──────────────┘
+                  │ WebSocket                     │ HTTP
+                  │ protocole binaire d'origine   │
+      ┌───────────▼───────────────┐   ┌───────────▼──────────────┐
+      │  serveur de jeu           │◄─►│  serveur du site         │
+      │  Node · TypeScript        │   │  Nitro · SQLite          │
+      │  salles, physique,        │   │  comptes, SSO, forum,    │
+      │  mini-jeux, météo         │   │  boutique, progression   │
+      └───────────────────────────┘   └──────────────────────────┘
+                  ▲
+      ┌───────────┴───────────────┐
+      │  pipeline d'assets (build)│   SWF d'origine → PNG, JSON, MP3
+      │  aucun Flash à l'exécution│   salles rendues à leur taille, en 2×
+      └───────────────────────────┘
+```
+
+- **Un seul protocole.** Le format binaire du jeu d'origine, bits serrés, est réimplémenté dans un paquet partagé par le client et le serveur. Des tests de référence vérifient que l'encodage est identique à l'octet près.
+- **Une physique portée, pas approximée.** Le moteur de déplacement (collisions, pentes, eau, échelles) est une transcription de l'original, testée à part.
+- **Des salles converties au build.** Chaque salle est rendue une fois, à sa vraie taille et en double résolution, avec sa couche de collision. Le jeu livré ne contient que du HTML, du JavaScript, des PNG, du JSON et de l'audio.
+- **Du contenu piloté par des fichiers.** Salles, pouvoirs, smileys, mini-jeux, météo, saisons : tout est décrit dans des fichiers de configuration que les ateliers écrivent et que le jeu relit à chaud.
+- **Un site et un jeu qui se parlent.** Connexion unique du site vers le jeu, inventaire et soldes synchronisés, résultats des mini-jeux réglés côté site.
+- **Vérifié en vrai navigateur.** En plus des tests unitaires, des harnais Playwright rejouent les scénarios à deux joueurs, sur bureau et sur mobile, et mesurent la fluidité.
+
+Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
+
+## Pourquoi ce projet existe
+
+Blablaland a été dessiné pour les machines de son époque, et c'est Flash qui s'est arrêté, pas lui. Ce projet imagine la suite : ce que ce monde serait devenu s'il avait continué à évoluer techniquement jusqu'à aujourd'hui, écrit pour le web, un navigateur, un téléphone, et de la place pour en mettre plus.
+
+## Statut
+
+Le projet est en développement actif depuis fin juin 2026. Il tourne en ligne et change chaque semaine.
+
+Ce dépôt est une vitrine : il documente le projet, son évolution et ses capacités techniques. Le code source est actuellement privé et n'est pas distribué par ce dépôt. Le jeu, son serveur, son site et ses outils ne sont placés sous aucune licence de redistribution.
+
+*Source code is currently private and is not distributed through this repository.*
+
+## Auteur
+
+Conçu et développé par **Phinolex**.
+
+## Droits et mentions
+
+Le nom Blablaland, ses personnages, ses graphismes, ses sons, ses salles et les autres contenus issus du jeu d'origine ne sont pas revendiqués par Phinolex et restent la propriété de leurs détenteurs de droits respectifs. Les développements originaux réalisés pour ce projet (logiciel, outils, composants d'interface, documentation, médias de présentation) sont © 2026 Phinolex, tous droits réservés sauf mention contraire. Le détail est dans [NOTICE.md](NOTICE.md).
+
+*Unofficial fan-made technical showcase. Not affiliated with, endorsed by, or presented as an official Blablaland project.*
