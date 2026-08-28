@@ -33,6 +33,8 @@ Ce que le joueur retrouve :
 - 45 personnages non joueurs qui s'allument au survol et ouvrent un dialogue à pages ;
 - une carte du monde cliquable, une case par salle, qui sert aussi à retrouver ses amis.
 
+![Deux personnages se croisent dans la salle Accueil : Lila arrive, lance un salut et un smiley, Morgane répond](media/animations/jeu-salut.gif)
+
 | | |
 |---|---|
 | ![Île Tortue en plein jour](media/screenshots/jeu-ile-tortue.webp) | ![Le Phare à la nuit tombée](media/screenshots/jeu-phare-nuit.webp) |
@@ -67,7 +69,7 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 Le jeu n'est pas seulement joué, il est fabriqué. Dix-huit ateliers no-code, dans le site, écrivent les fichiers que le jeu relit sans redémarrer. Ce n'est pas un jeu avec un éditeur en bonus : c'est une chaîne de production de contenu, pensée pour que quelqu'un qui dessine, sans écrire une ligne de code, puisse poser une salle, un personnage ou un pouvoir dans le jeu.
 
-![Le Map Studio en action : la couche de collision affichée, un coup de pinceau sur le sol, un calque sélectionné, le zoom](media/animations/studio-map.gif)
+![Le Map Studio : les outils de dessin, les décors de la salle, la liste des calques](media/animations/studio-map.webp)
 
 **Le Map Studio.** On peint le sol, l'eau et les prises d'escalade au pinceau, on empile les décors en calques, on pose les sorties vers les salles voisines, les téléporteurs et les personnages, puis on teste dans le jeu en un clic. Les comportements (ce qui tue, ce qui pousse, ce qui téléporte, ce qui bouge sur une timeline) se règlent en phrases plutôt qu'en champs techniques.
 
