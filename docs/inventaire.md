@@ -6,7 +6,7 @@ Ce que le projet contient réellement, relevé sur les fichiers le 28 août 2026
 
 **Client.** PixiJS 8, TypeScript, rendu WebGL, interface de tchat en DOM. Un seul bundle sert le bureau et le téléphone (commandes tactiles, plein écran).
 
-**Monde.** 437 salles réparties en plusieurs mondes (Blablaland, les mondes V1, V1.5 et V1.9 de l'époque, et deux planètes), reliées par 1 054 passages de bord et des téléporteurs. 1 780 décors animés dans 247 salles. Physique d'origine : gravité, saut, nage, escalade, plateformes mobiles, zones qui poussent ou qui tuent.
+**Monde.** 437 salles réparties en plusieurs mondes (Blablaland, les mondes V1, V1.5 et V1.9 de l'époque, et deux planètes), reliées par 1 054 passages de bord et des téléporteurs. 1 780 décors animés dans 247 salles. Physique fidèle à l'original : gravité, saut, nage, escalade, plateformes mobiles, zones qui poussent ou qui tuent.
 
 **Avatar.** 677 personnages, dix zones de couleur, poses animées (marche, saut, chute, nage, escalade, danse, assis, sommeil). Montures et transformations. 289 pouvoirs (objets, projectiles, rayons, téléportation, vol, bouclier, potions, maisons posées dans la salle, et les pouvoirs propres à certains personnages).
 
@@ -95,7 +95,7 @@ Un second éditeur de salles, plus léger, est embarqué dans le jeu lui-même.
 
 ## Vérification
 
-189 fichiers de tests automatisés couvrent le protocole (encodage identique à l'octet près à l'original), le moteur physique, les mini-jeux, les fichiers de configuration des ateliers, la progression, le forum, les échanges. Des harnais Playwright rejouent en vrai navigateur les scénarios à deux joueurs, les pages du site à plusieurs largeurs d'écran, le tactile, et mesurent la fluidité du jeu.
+189 fichiers de tests automatisés couvrent le protocole (compatibilité avec le protocole historique), le moteur physique, les mini-jeux, les fichiers de configuration des ateliers, la progression, le forum, les échanges. Des harnais Playwright rejouent en vrai navigateur les scénarios à deux joueurs, les pages du site à plusieurs largeurs d'écran, le tactile, et mesurent la fluidité du jeu.
 
 ## Taille
 

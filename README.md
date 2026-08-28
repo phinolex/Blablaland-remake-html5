@@ -8,13 +8,13 @@ Blablaland, jouable directement dans le navigateur, sans Flash. Un remake techni
 
 [Voir le jeu en mouvement](#jouable-directement-dans-le-navigateur) · [Les outils de création](#des-outils-de-création-intégrés) · [L'écosystème web](#un-écosystème-web-complet) · [Statut du projet](#statut)
 
-> **In English.** Blablaland Remake HTML5 is an unofficial fan remake of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server speaking the original binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. Playable in any modern browser, on desktop and phone, with no Flash and nothing to install. The source code is private; this repository documents the project.
+> **In English.** Blablaland Remake HTML5 is an unofficial fan remake of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server compatible with the historical binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. It runs in any modern browser, on desktop and phone, with no Flash and nothing to install. A personal project, not open to the public; the source code is private and this repository documents it.
 
 ## Blablaland, mais sur une stack web moderne
 
 Blablaland était un monde virtuel en Flash : des salles illustrées, un avatar qu'on habille, un tchat en bulles au-dessus des têtes, des pouvoirs, des mini-jeux. Flash s'est arrêté, pas le jeu.
 
-Ce projet reprend le monde tel qu'il était et le réécrit pour le navigateur d'aujourd'hui. Le rendu passe par WebGL avec PixiJS, le client et le serveur sont en TypeScript, le protocole binaire d'origine a été reconstitué et vérifié octet par octet, et les décors des salles sont convertis une fois pour toutes au moment du build. À l'exécution, il n'y a ni Flash, ni émulateur, ni plugin : une page web.
+Ce projet reprend le monde tel qu'il était et le réécrit pour le navigateur d'aujourd'hui. Le rendu passe par WebGL avec PixiJS, le client et le serveur sont en TypeScript, le protocole historique a une implémentation compatible, vérifiée par des tests de référence, et les contenus des salles sont préparés une fois pour toutes au moment du build. À l'exécution, il n'y a ni Flash, ni émulateur, ni plugin : une page web.
 
 ![Marcher, sauter et discuter dans une salle, capture en jeu](media/animations/jeu-accueil.gif)
 
@@ -52,7 +52,9 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 **Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
 
-![Une manche de Tic Tac Boom dans la salle Accueil : la syllabe imposée, le tour de jeu, les cœurs au-dessus des têtes](media/screenshots/jeu-tic-tac-boom.webp)
+![Une manche de Tic Tac Boom à deux dans la salle Accueil : la syllabe imposée, chacun répond dans le tchat, la bombe change de mains](media/animations/jeu-tic-tac-boom.gif)
+
+![La pêche : la canne, le lancer, la touche, le moulinet, et ce qui remonte, ici une vieille chaussette](media/animations/jeu-peche.gif)
 
 **Une modération outillée.** Une console en jeu, le miroir des conversations des mini-jeux, les signalements et une liste noire par joueur.
 
@@ -63,9 +65,9 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 ## Des outils de création intégrés
 
-Le jeu n'est pas seulement joué, il est fabriqué. Dix-huit ateliers no-code, dans le site, écrivent les fichiers que le jeu relit sans redémarrer. Ce n'est pas un jeu avec un éditeur en bonus : c'est une chaîne de production de contenu.
+Le jeu n'est pas seulement joué, il est fabriqué. Dix-huit ateliers no-code, dans le site, écrivent les fichiers que le jeu relit sans redémarrer. Ce n'est pas un jeu avec un éditeur en bonus : c'est une chaîne de production de contenu, pensée pour que quelqu'un qui dessine, sans écrire une ligne de code, puisse poser une salle, un personnage ou un pouvoir dans le jeu.
 
-![Le Map Studio : la salle Accueil, ses calques, ses sorties vers les salles voisines](media/animations/studio-map.gif)
+![Le Map Studio en action : la couche de collision affichée, un coup de pinceau sur le sol, un calque sélectionné, le zoom](media/animations/studio-map.gif)
 
 **Le Map Studio.** On peint le sol, l'eau et les prises d'escalade au pinceau, on empile les décors en calques, on pose les sorties vers les salles voisines, les téléporteurs et les personnages, puis on teste dans le jeu en un clic. Les comportements (ce qui tue, ce qui pousse, ce qui téléporte, ce qui bouge sur une timeline) se règlent en phrases plutôt qu'en champs techniques.
 
@@ -126,7 +128,7 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
       │  rendu WebGL, tchat DOM   │  rendu serveur               │
       └───────────┬───────────────┴───────────────┬──────────────┘
                   │ WebSocket                     │ HTTP
-                  │ protocole binaire d'origine   │
+                  │ protocole historique, compat. │
       ┌───────────▼───────────────┐   ┌───────────▼──────────────┐
       │  serveur de jeu           │◄─►│  serveur du site         │
       │  Node · TypeScript        │   │  Nitro · SQLite          │
@@ -135,14 +137,14 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
       └───────────────────────────┘   └──────────────────────────┘
                   ▲
       ┌───────────┴───────────────┐
-      │  pipeline d'assets (build)│   SWF d'origine → PNG, JSON, MP3
+      │  préparation des contenus │   au build, une fois pour toutes
       │  aucun Flash à l'exécution│   salles rendues à leur taille, en 2×
       └───────────────────────────┘
 ```
 
-- **Un seul protocole.** Le format binaire du jeu d'origine, bits serrés, est réimplémenté dans un paquet partagé par le client et le serveur. Des tests de référence vérifient que l'encodage est identique à l'octet près.
-- **Une physique portée, pas approximée.** Le moteur de déplacement (collisions, pentes, eau, échelles) est une transcription de l'original, testée à part.
-- **Des salles converties au build.** Chaque salle est rendue une fois, à sa vraie taille et en double résolution, avec sa couche de collision. Le jeu livré ne contient que du HTML, du JavaScript, des PNG, du JSON et de l'audio.
+- **Un seul protocole.** Une implémentation compatible du protocole binaire historique, bits serrés, dans un paquet partagé par le client et le serveur. Des tests de référence vérifient la compatibilité de l'encodage.
+- **Une physique fidèle.** Le moteur de déplacement (collisions, pentes, eau, échelles) est une réimplémentation indépendante qui vise le comportement historique, testée à part.
+- **Des contenus préparés au build.** Chaque salle est rendue une fois, à sa vraie taille et en double résolution, avec sa couche de collision. Le jeu livré ne contient que du HTML, du JavaScript, des images, du JSON et de l'audio.
 - **Du contenu piloté par des fichiers.** Salles, pouvoirs, smileys, mini-jeux, météo, saisons : tout est décrit dans des fichiers de configuration que les ateliers écrivent et que le jeu relit à chaud.
 - **Un site et un jeu qui se parlent.** Connexion unique du site vers le jeu, inventaire et soldes synchronisés, résultats des mini-jeux réglés côté site.
 - **Vérifié en vrai navigateur.** En plus des tests unitaires, des harnais Playwright rejouent les scénarios à deux joueurs, sur bureau et sur mobile, et mesurent la fluidité.
@@ -151,11 +153,21 @@ Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne s
 
 ## Pourquoi ce projet existe
 
-Blablaland a été dessiné pour les machines de son époque, et c'est Flash qui s'est arrêté, pas lui. Ce projet imagine la suite : ce que ce monde serait devenu s'il avait continué à évoluer techniquement jusqu'à aujourd'hui, écrit pour le web, un navigateur, un téléphone, et de la place pour en mettre plus.
+Blablaland a été dessiné pour les machines de son époque, et c'est Flash qui s'est arrêté, pas lui. Le projet est né pendant des vacances, avec une question à régler d'abord pour soi : un jeu Flash de cette taille peut-il revivre tel quel dans un navigateur moderne ? Puis il a imaginé la suite : ce que ce monde serait devenu s'il avait continué à évoluer techniquement jusqu'à aujourd'hui, écrit pour le web, un navigateur, un téléphone, et de la place pour en mettre plus.
+
+La seconde idée, c'est de casser la barrière entre la technique et la création visuelle. Tout ce qui fait le jeu, les salles, les personnages, les pouvoirs, les smileys, les mini-jeux, se règle dans des ateliers sans code : la personne qui dessine n'a pas besoin de la personne qui programme.
+
+Projet inspiré du Blablaland original et du travail de ses créateurs, artistes, développeurs et contributeurs historiques.
+
+## Intention du projet
+
+Blablaland Remake HTML5 est une initiative personnelle et non officielle, née de l'envie de contribuer à la communauté Blablaland et d'explorer ce que l'expérience aurait pu devenir avec les technologies web d'aujourd'hui.
+
+Le projet ne se présente pas comme un Blablaland officiel, et ne cherche ni à dévaloriser ni à remplacer les projets communautaires existants. Cette vitrine documente un travail technique indépendant, et rend hommage au jeu, à ses créateurs historiques et à la communauté qui continue de le faire vivre.
 
 ## Statut
 
-Le projet est en développement actif depuis fin juin 2026. Il tourne en ligne et change chaque semaine.
+Projet personnel, en développement actif depuis fin juin 2026. Le jeu n'est pas ouvert au public et n'est pas destiné à être distribué.
 
 Ce dépôt est une vitrine : il documente le projet, son évolution et ses capacités techniques. Le code source est actuellement privé et n'est pas distribué par ce dépôt. Le jeu, son serveur, son site et ses outils ne sont placés sous aucune licence de redistribution.
 
