@@ -165,6 +165,8 @@ Ce dépôt est une vitrine : il documente le projet, son évolution et ses capac
 
 Conçu et développé par **Phinolex**.
 
+Pour en parler, anciens joueurs, développeurs ou membres de l'équipe historique : Telegram [@phinolex](https://t.me/phinolex), Discord `@phinolex`.
+
 ## Droits et mentions
 
 Le nom Blablaland, ses personnages, ses graphismes, ses sons, ses salles et les autres contenus issus du jeu d'origine ne sont pas revendiqués par Phinolex et restent la propriété de leurs détenteurs de droits respectifs. Les développements originaux réalisés pour ce projet (logiciel, outils, composants d'interface, documentation, médias de présentation) sont © 2026 Phinolex, tous droits réservés sauf mention contraire. Le détail est dans [NOTICE.md](NOTICE.md).
