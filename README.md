@@ -14,7 +14,7 @@ Blablaland, jouable directement dans le navigateur, sans Flash. Un remake techni
 
 Blablaland était un monde virtuel en Flash : des salles illustrées, un avatar qu'on habille, un tchat en bulles au-dessus des têtes, des pouvoirs, des mini-jeux. Flash s'est arrêté, pas le jeu.
 
-Ce projet reprend le monde tel qu'il était et le réécrit pour le navigateur d'aujourd'hui. Le rendu passe par WebGL avec PixiJS, le client et le serveur sont en TypeScript, le protocole historique a une implémentation compatible, vérifiée par des tests de référence, et les contenus des salles sont préparés une fois pour toutes au moment du build. À l'exécution, il n'y a ni Flash, ni émulateur, ni plugin : une page web.
+Ce projet reprend l'expérience historique et la réimplémente pour le navigateur d'aujourd'hui. Le rendu passe par WebGL avec PixiJS, le client et le serveur sont en TypeScript, le protocole historique a une implémentation compatible, vérifiée par des tests de référence, et les contenus des salles sont préparés une fois pour toutes au moment du build. À l'exécution, il n'y a ni Flash, ni émulateur, ni plugin : une page web.
 
 ![Marcher, sauter et discuter dans une salle, capture en jeu](media/animations/jeu-accueil.gif)
 
