@@ -149,8 +149,17 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
 - **Des contenus préparés au build.** Chaque salle est rendue une fois, à sa vraie taille et en double résolution, avec sa couche de collision. Le jeu livré ne contient que du HTML, du JavaScript, des images, du JSON et de l'audio.
 - **Du contenu piloté par des fichiers.** Salles, pouvoirs, smileys, mini-jeux, météo, saisons : tout est décrit dans des fichiers de configuration que les ateliers écrivent et que le jeu relit à chaud.
 - **Un site et un jeu qui se parlent.** Connexion unique du site vers le jeu, inventaire et soldes synchronisés, résultats des mini-jeux réglés côté site.
-- **PixiJS plutôt que Phaser.** Phaser est un moteur de jeu complet : il apporte la physique, les scènes, la gestion du temps. Ce projet avait déjà écrit ces pièces à sa façon et ne cherchait qu'un moteur d'affichage, capable de dessiner beaucoup de personnages et d'effets à l'écran en même temps, avec l'interface en HTML par-dessus : c'est ce que fait PixiJS. Rien à reprocher à Phaser, qui reste le bon choix quand on part de ses briques plutôt que des siennes.
 - **Vérifié en vrai navigateur.** En plus des tests unitaires, des harnais Playwright rejouent les scénarios à deux joueurs, sur bureau et sur mobile, et mesurent la fluidité.
+
+### PixiJS plutôt que Phaser
+
+Phaser est un moteur de jeu complet : physique, scènes, gestion du temps, tout est fourni. Deux besoins de ce projet tombaient à côté.
+
+**Le sol n'est pas une grille, c'est une image peinte.** Dans chaque salle, la couleur d'un pixel dit si on marche, si on nage ou si on grimpe, et c'est ce que l'atelier de cartes peint au pinceau. Les moteurs de physique de Phaser raisonnent en boîtes, en cercles, en tuiles ou en corps rigides ; aucun ne lit une image pour trouver le sol. Il aurait fallu écrire le moteur de déplacement de toute façon.
+
+**Le serveur doit calculer les déplacements comme le navigateur**, sinon deux joueurs ne se voient pas au même endroit. Ce calcul est donc écrit une fois et partagé par les deux, et le serveur, lui, n'affiche rien. La boucle de jeu et le cycle de vie des scènes de Phaser auraient été contournés.
+
+Restait l'affichage, et le poids : le fichier publié de Phaser 3.90 pèse 310 Ko compressés, celui de PixiJS 8.20 en pèse 226 (mesuré le 28 août 2026). L'écart est modeste, mais il paie des systèmes inutilisés. Phaser reste le bon choix pour un jeu qui part de ses briques ; celui-ci avait déjà les siennes et ne cherchait qu'un moteur d'affichage.
 
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
 
