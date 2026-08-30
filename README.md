@@ -163,9 +163,7 @@ Phaser est un moteur de jeu complet : une physique, des scènes, une boucle, un 
 
 **Le poids finit de trancher.** 348 Ko compressés pour Phaser 4.2.1, 226 Ko pour PixiJS 8.20 : 54 % de plus à télécharger, pour n'en garder qu'un quart.
 
-Le résultat est à l'écran : dans la salle la plus animée du monde, à quatre joueurs, sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. Le jeu tient les 60 images par seconde et n'en saute pas une sur les 490 mesurées.
-
-Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
+Le résultat est à l'écran. Dans la salle la plus animée du monde, décors qui bougent, avatars et bulles, teinte du ciel sur toute l'image, sur un écran à deux fois la définition : 16,7 ms pour dessiner une image, 16,8 ms au 95e centile. Le budget d'une image à 60 par seconde est de 16,7 ms. Le jeu s'y tient sans en sauter une seule sur les 490 mesurées.
 
 ## Pourquoi ce projet existe
 
