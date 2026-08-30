@@ -4,7 +4,7 @@ Ce que le projet contient réellement, relevé sur les fichiers le 28 août 2026
 
 ## Le jeu
 
-**Client.** PixiJS 8, TypeScript, rendu WebGL, interface de tchat en DOM. Un seul bundle sert le bureau et le téléphone (commandes tactiles, plein écran). PixiJS a été retenu contre Phaser parce que la boucle de jeu et la physique devaient rester celles du jeu, et qu'il ne restait alors de Phaser que ce qu'on aurait éteint.
+**Client.** PixiJS 8, TypeScript, rendu WebGL, interface de tchat en DOM. Un seul bundle sert le bureau et le téléphone (commandes tactiles, plein écran). PixiJS plutôt que Phaser : la boucle et la physique restent celles du jeu, Pixi ne fait que dessiner.
 
 **Monde.** 437 salles réparties en plusieurs mondes (Blablaland, les mondes V1, V1.5 et V1.9 de l'époque, et deux planètes), reliées par 1 054 passages de bord et des téléporteurs. 1 780 décors animés dans 247 salles. Physique fidèle à l'original : gravité, saut, nage, escalade, plateformes mobiles, zones qui poussent ou qui tuent.
 
