@@ -151,6 +151,8 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
 - **Un site et un jeu qui se parlent.** Connexion unique du site vers le jeu, inventaire et soldes synchronisés, résultats des mini-jeux réglés côté site.
 - **Vérifié en vrai navigateur.** En plus des tests unitaires, des harnais Playwright rejouent les scénarios à deux joueurs, sur bureau et sur mobile, et mesurent la fluidité.
 
+**PixiJS plutôt que Phaser.** Le choix a été tranché avant la première ligne de code. Ce n'est pas un jeu de plateforme générique : la physique du déplacement est une réimplémentation fidèle du comportement d'origine, et elle doit rester déterministe, donc la boucle de jeu doit appartenir au jeu. Or c'est précisément ce que Phaser apporte et qu'il aurait fallu désactiver : sa physique, ses tuiles, sa boucle. Pixi ne fait qu'une chose, dessiner : c'est un graphe de scène, la même forme que le découpage en calques de l'original ; la recoloration des personnages et les effets superposés sont de la teinte, du masque, du filtre et du regroupement de sprites, son cœur de métier ; et l'interface, en HTML à côté d'un seul canvas, ne lui demande rien. Le jeu est une simulation sur mesure plus un rendu 2D plus une interface web ; Phaser aurait été une boîte à outils dont on retire les outils.
+
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
 
 ## Pourquoi ce projet existe
