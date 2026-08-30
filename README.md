@@ -159,7 +159,11 @@ Phaser est un moteur de jeu complet : physique, scènes, gestion du temps, tout 
 
 **Le serveur doit calculer les déplacements comme le navigateur**, sinon deux joueurs ne se voient pas au même endroit. Ce calcul est donc écrit une fois et partagé par les deux, et le serveur, lui, n'affiche rien. La boucle de jeu et le cycle de vie des scènes de Phaser auraient été contournés.
 
-Restait l'affichage, et le poids : le fichier publié de Phaser 3.90 pèse 310 Ko compressés, celui de PixiJS 8.20 en pèse 226 (mesuré le 28 août 2026). L'écart est modeste, mais il paie des systèmes inutilisés. Phaser reste le bon choix pour un jeu qui part de ses briques ; celui-ci avait déjà les siennes et ne cherchait qu'un moteur d'affichage.
+**Ce qu'il fallait vraiment, c'est dessiner beaucoup, sans jamais accrocher.** Une salle, c'est des dizaines de décors animés, les avatars et leurs bulles, une teinte de jour ou de nuit posée sur toute l'image, la pluie ou la neige par-dessus. PixiJS regroupe de lui-même les sprites en un minimum d'échanges avec la carte graphique, garde en mémoire l'image d'un personnage une fois recoloré au lieu de la refaire à chaque image, exécute les filtres sur la carte graphique et a un conteneur dédié aux nuées de particules. C'est exactement la charge de ce jeu.
+
+Le résultat se mesure : dans la salle la plus animée du monde, à quatre joueurs, sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. La cadence est plafonnée à 60 images par seconde par l'écran, et le jeu ne descend pas en dessous : aucune image sautée sur 490 relevées (mesuré le 28 août 2026, Chrome, rendu WebGL).
+
+Restait le poids : le fichier publié de Phaser 3.90 pèse 310 Ko compressés, celui de PixiJS 8.20 en pèse 226 (mesuré le 28 août 2026). L'écart est modeste, mais il paie des systèmes inutilisés. Rien de tout cela ne dit que Phaser dessinerait moins bien : il s'appuie lui aussi sur WebGL. Il dit qu'ici, l'essentiel du jeu était déjà écrit, et qu'il ne restait à choisir qu'un moteur d'affichage.
 
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
 
