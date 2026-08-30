@@ -151,21 +151,17 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
 - **Un site et un jeu qui se parlent.** Connexion unique du site vers le jeu, inventaire et soldes synchronisés, résultats des mini-jeux réglés côté site.
 - **Vérifié en vrai navigateur.** En plus des tests unitaires, des harnais Playwright rejouent les scénarios à deux joueurs, sur bureau et sur mobile, et mesurent la fluidité.
 
-### PixiJS plutôt que Phaser
+### Pourquoi PixiJS et pas Phaser
 
-Phaser se prend comme un tout : une physique, des scènes, une boucle de jeu, un moteur de rendu. Dans ce projet, les trois premières pièces étaient déjà écrites, et aucune ne pouvait être déléguée.
+Phaser est un moteur de jeu : il apporte une physique, des scènes, une boucle, et un moteur de rendu. Ici, les trois premiers ne servaient à rien.
 
-**La physique.** Le sol d'une salle n'est pas une grille de cases : c'est une image peinte, où la couleur d'un pixel dit si on marche, si on nage ou si on grimpe, et c'est elle que l'atelier de cartes peint au pinceau. Les moteurs de physique de Phaser raisonnent en boîtes, en cercles, en cases ou en corps rigides ; aucun ne lit une image pour trouver le sol.
+Le sol d'une salle n'est pas un quadrillage de cases : c'est une image peinte, et la couleur d'un pixel dit si on marche dessus, si on nage ou si on grimpe. Aucun moteur de physique tout fait ne lit une image pour trouver le sol : celui du jeu est écrit sur mesure, et c'est lui qui mène le temps.
 
-**La boucle.** Le serveur avance les déplacements exactement comme le navigateur, sinon deux joueurs ne se voient pas au même endroit. Le même calcul tourne donc des deux côtés, et côté serveur il n'y a rien à afficher : c'est le jeu qui mène le temps, pas le moteur.
+Ce qu'il restait à faire, c'est de la composition d'image. Une salle, ce sont treize calques empilés : le ciel, le décor, la nuit et ses lueurs, les joueurs glissés entre deux plans du décor, les personnages non joueurs, le premier plan, la pluie par-dessus. Chaque salle reçoit une teinte selon l'heure, les avatars sont recolorés à la volée en dix zones, les contours au survol sont dessinés par un shader écrit pour le jeu.
 
-Reste la quatrième pièce : dessiner. Et c'est exactement ce qu'est PixiJS, un moteur de rendu 2D et rien d'autre. Aucun système à éteindre, aucune boucle à contourner, tout le temps d'une image pour le jeu.
+PixiJS est exactement cet outil-là : on empile des conteneurs, on branche un filtre sur l'un d'eux, on écrit son propre shader quand il en manque un, et le tout est envoyé à la carte graphique en un minimum d'appels. Rien à éteindre, rien à contourner. Avec Phaser, il aurait fallu installer un moteur de jeu pour n'en garder que le quart qui dessine, et le télécharger en entier à chaque partie (310 Ko compressés contre 226 Ko pour PixiJS, mesuré le 28 août 2026).
 
-**Et il dessine ce dont ce jeu a besoin.** Une salle, c'est des dizaines de décors animés, les avatars et leurs bulles, une teinte de jour ou de nuit posée sur toute l'image, la pluie ou la neige par-dessus. Pixi regroupe les sprites de lui-même en un minimum d'échanges avec la carte graphique, garde en mémoire l'image d'un personnage une fois recoloré plutôt que de la refaire à chaque image, exécute les filtres sur la carte graphique, et a un conteneur dédié aux nuées de particules.
-
-Le résultat se mesure : dans la salle la plus animée du monde, à quatre joueurs, sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. La cadence est plafonnée à 60 images par seconde par l'écran, et le jeu ne descend pas en dessous : aucune image sautée sur 490 relevées (mesuré le 28 août 2026, Chrome, rendu WebGL).
-
-Le poids va dans le même sens : le fichier publié de Phaser 3.90 pèse 310 Ko compressés, celui de PixiJS 8.20 en pèse 226 (mesuré le 28 août 2026), et cet écart paie des systèmes qui seraient restés éteints. Rien de tout cela ne dit que Phaser dessinerait moins bien, il s'appuie lui aussi sur WebGL : le choix vient de ce qu'il restait à faire, un moteur de rendu et pas un moteur de jeu.
+Le compte est bon à l'écran : dans la salle la plus animée du monde, à quatre joueurs et sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. Le jeu tient les 60 images par seconde, sans en sauter une seule sur les 490 mesurées.
 
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
 
