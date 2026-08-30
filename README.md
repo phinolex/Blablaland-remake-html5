@@ -149,7 +149,7 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
 - **Des contenus préparés au build.** Chaque salle est rendue une fois, à sa vraie taille et en double résolution, avec sa couche de collision. Le jeu livré ne contient que du HTML, du JavaScript, des images, du JSON et de l'audio.
 - **Du contenu piloté par des fichiers.** Salles, pouvoirs, smileys, mini-jeux, météo, saisons : tout est décrit dans des fichiers de configuration que les ateliers écrivent et que le jeu relit à chaud.
 - **Un site et un jeu qui se parlent.** Connexion unique du site vers le jeu, inventaire et soldes synchronisés, résultats des mini-jeux réglés côté site.
-- **PixiJS plutôt que Phaser.** Le déplacement doit rester déterministe, donc la boucle appartient au jeu : la physique, les tuiles et la boucle de Phaser auraient été désactivées une par une. Pixi ne fait que dessiner, et le reste (teinte des personnages, effets superposés, interface en HTML à côté du canvas) tient dans ce qu'il fait déjà.
+- **PixiJS plutôt que Phaser.** Phaser est un moteur de jeu complet : il apporte la physique, les scènes, la gestion du temps. Ce projet avait déjà écrit ces pièces à sa façon et ne cherchait qu'un moteur d'affichage, capable de dessiner beaucoup de personnages et d'effets à l'écran en même temps, avec l'interface en HTML par-dessus : c'est ce que fait PixiJS. Rien à reprocher à Phaser, qui reste le bon choix quand on part de ses briques plutôt que des siennes.
 - **Vérifié en vrai navigateur.** En plus des tests unitaires, des harnais Playwright rejouent les scénarios à deux joueurs, sur bureau et sur mobile, et mesurent la fluidité.
 
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
