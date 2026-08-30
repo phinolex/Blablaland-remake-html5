@@ -4,11 +4,15 @@ Blablaland, jouable directement dans le navigateur, sans Flash. Un remake techni
 
 *Unofficial fan-made technical showcase. Not affiliated with, endorsed by, or presented as an official Blablaland project.*
 
+### ▶ [Essayer l'aperçu — blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/)
+
+Le jeu tourne, dans le navigateur, sans rien installer. Un compte suffit pour entrer.
+
 ![Le jeu dans le navigateur : la salle Accueil, le tchat, les smileys, l'inventaire et le classement sur un seul écran](media/screenshots/jeu-tableau-de-bord.webp)
 
-[Voir le jeu en mouvement](#jouable-directement-dans-le-navigateur) · [Les outils de création](#des-outils-de-création-intégrés) · [L'écosystème web](#un-écosystème-web-complet) · [Statut du projet](#statut)
+[Aperçu en ligne](https://blablalandremake.phinolex.com/) · [Voir le jeu en mouvement](#jouable-directement-dans-le-navigateur) · [Les outils de création](#des-outils-de-création-intégrés) · [L'écosystème web](#un-écosystème-web-complet) · [Statut du projet](#statut)
 
-> **In English.** Blablaland Remake HTML5 is an unofficial fan remake of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server compatible with the historical binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. It runs in any modern browser, on desktop and phone, with no Flash and nothing to install. A personal project, not open to the public; the source code is private and this repository documents it.
+> **In English.** Blablaland Remake HTML5 is an unofficial fan remake of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server compatible with the historical binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. It runs in any modern browser, on desktop and phone, with no Flash and nothing to install: **[blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/)**. A personal project; the source code is private and this repository documents it.
 
 ## Blablaland, mais sur une stack web moderne
 
@@ -181,7 +185,7 @@ Le projet ne se présente pas comme un Blablaland officiel, et ne cherche ni à 
 
 ## Statut
 
-Projet personnel, en développement actif depuis fin juin 2026. Le jeu n'est pas ouvert au public et n'est pas destiné à être distribué.
+Projet personnel, en développement actif depuis fin juin 2026. Un aperçu est accessible en ligne sur [blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/) : c'est une démonstration technique, qui peut changer ou fermer sans préavis, et non un service. Le jeu n'est pas distribué.
 
 Ce dépôt est une vitrine : il documente le projet, son évolution et ses capacités techniques. Le code source est actuellement privé et n'est pas distribué par ce dépôt. Le jeu, son serveur, son site et ses outils ne sont placés sous aucune licence de redistribution.
 
