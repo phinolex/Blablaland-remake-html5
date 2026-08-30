@@ -16,7 +16,7 @@ Variante anglaise, si le champ doit servir hors francophonie :
 
 ## Site web (champ « Website »)
 
-Laisser vide, ou renseigner l'adresse du jeu si tu décides de la rendre publique.
+`https://blablalandremake.phinolex.com/` — l'aperçu en ligne, déjà lié depuis le README. Le champ « Website » du dépôt l'affiche à côté de la description et compte parmi les métadonnées lues par les moteurs de recherche.
 
 ## Topics
 
@@ -44,6 +44,12 @@ map-editor
 ## Social preview
 
 `media/social/social-preview.png`, 1280 × 640, à téléverser dans *Settings → General → Social preview*.
+
+## Commandes, une fois `gh auth login` fait
+
+```sh
+gh repo edit phinolex/Blablaland-remake-html5   --homepage "https://blablalandremake.phinolex.com/"   --add-topic blablaland,blablaland-remake,blablaland-html5,browser-game,html5-game,web-game,virtual-world,social-game,flash-remake,pixijs,typescript,nuxt,websocket,map-editor
+```
 
 ## Réglages conseillés
 
