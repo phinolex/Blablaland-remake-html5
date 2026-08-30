@@ -153,15 +153,17 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
 
 ### Pourquoi PixiJS et pas Phaser
 
-Phaser est un moteur de jeu : il apporte une physique, des scènes, une boucle, et un moteur de rendu. Ici, les trois premiers ne servaient à rien.
+Phaser est un moteur de jeu complet : une physique, des scènes, une boucle, un moteur de rendu. Pour ce jeu, trois de ces quatre pièces étaient inutilisables, et la quatrième est exactement le métier de PixiJS.
 
-Le sol d'une salle n'est pas un quadrillage de cases : c'est une image peinte, et la couleur d'un pixel dit si on marche dessus, si on nage ou si on grimpe. Aucun moteur de physique tout fait ne lit une image pour trouver le sol : celui du jeu est écrit sur mesure, et c'est lui qui mène le temps.
+**La physique était injouable telle quelle.** Le sol d'une salle n'est pas un quadrillage de cases : c'est une image peinte, où la couleur d'un pixel dit si on marche dessus, si on nage ou si on grimpe. Les moteurs de Phaser raisonnent en boîtes, en cercles, en cases ou en corps rigides ; aucun ne sait lire une image pour trouver le sol. Le moteur de déplacement est donc écrit pour ce jeu, et c'est lui qui mène le temps : la boucle et les scènes de Phaser n'auraient plus été que des passagers à contourner.
 
-Ce qu'il restait à faire, c'est de la composition d'image. Une salle, ce sont treize calques empilés : le ciel, le décor, la nuit et ses lueurs, les joueurs glissés entre deux plans du décor, les personnages non joueurs, le premier plan, la pluie par-dessus. Chaque salle reçoit une teinte selon l'heure, les avatars sont recolorés à la volée en dix zones, les contours au survol sont dessinés par un shader écrit pour le jeu.
+**Ce qui restait est le vrai travail : composer l'image.** Une salle, ce sont treize calques empilés, les joueurs glissés entre deux plans du décor, une teinte posée sur toute l'image selon l'heure, des avatars recolorés à la volée en dix zones, un contour dessiné par un shader écrit pour le jeu, la pluie par-dessus. PixiJS est fait pour ça et pour rien d'autre : on empile des conteneurs, on branche un filtre sur n'importe lequel, on écrit son propre shader quand il en manque un, et tout part à la carte graphique en un minimum d'appels.
 
-PixiJS est exactement cet outil-là : on empile des conteneurs, on branche un filtre sur l'un d'eux, on écrit son propre shader quand il en manque un, et le tout est envoyé à la carte graphique en un minimum d'appels. Rien à éteindre, rien à contourner. Avec Phaser, il aurait fallu installer un moteur de jeu pour n'en garder que le quart qui dessine, et le télécharger en entier à chaque partie (310 Ko compressés contre 226 Ko pour PixiJS, mesuré le 28 août 2026).
+**Et sous le capot, ce n'est pas la même génération.** PixiJS 8 embarque un rendu WebGPU et WebGL 2. Le fichier publié de Phaser, y compris dans sa version 4.2.1 de juillet 2026, ne demande que `webgl` et `experimental-webgl` : WebGL 1, sans une seule occurrence de WebGPU (vérifié le 28 août 2026 dans les paquets publiés des deux bibliothèques). Pour un monde qui empile des centaines de sprites, des filtres et des teintes à chaque image, on veut le moteur le plus récent, pas celui d'avant.
 
-Le compte est bon à l'écran : dans la salle la plus animée du monde, à quatre joueurs et sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. Le jeu tient les 60 images par seconde, sans en sauter une seule sur les 490 mesurées.
+**Le poids finit de trancher.** 348 Ko compressés pour Phaser 4.2.1, 226 Ko pour PixiJS 8.20 : 54 % de plus à télécharger, pour n'en garder qu'un quart.
+
+Le résultat est à l'écran : dans la salle la plus animée du monde, à quatre joueurs, sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. Le jeu tient les 60 images par seconde et n'en saute pas une sur les 490 mesurées.
 
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
 
