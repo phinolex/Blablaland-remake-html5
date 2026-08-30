@@ -153,17 +153,19 @@ Le détail, page par page et atelier par atelier, est dans [docs/inventaire.md](
 
 ### PixiJS plutôt que Phaser
 
-Phaser est un moteur de jeu complet : physique, scènes, gestion du temps, tout est fourni. Deux besoins de ce projet tombaient à côté.
+Phaser se prend comme un tout : une physique, des scènes, une boucle de jeu, un moteur de rendu. Dans ce projet, les trois premières pièces étaient déjà écrites, et aucune ne pouvait être déléguée.
 
-**Le sol n'est pas une grille, c'est une image peinte.** Dans chaque salle, la couleur d'un pixel dit si on marche, si on nage ou si on grimpe, et c'est ce que l'atelier de cartes peint au pinceau. Les moteurs de physique de Phaser raisonnent en boîtes, en cercles, en tuiles ou en corps rigides ; aucun ne lit une image pour trouver le sol. Il aurait fallu écrire le moteur de déplacement de toute façon.
+**La physique.** Le sol d'une salle n'est pas une grille de cases : c'est une image peinte, où la couleur d'un pixel dit si on marche, si on nage ou si on grimpe, et c'est elle que l'atelier de cartes peint au pinceau. Les moteurs de physique de Phaser raisonnent en boîtes, en cercles, en cases ou en corps rigides ; aucun ne lit une image pour trouver le sol.
 
-**Le serveur doit calculer les déplacements comme le navigateur**, sinon deux joueurs ne se voient pas au même endroit. Ce calcul est donc écrit une fois et partagé par les deux, et le serveur, lui, n'affiche rien. La boucle de jeu et le cycle de vie des scènes de Phaser auraient été contournés.
+**La boucle.** Le serveur avance les déplacements exactement comme le navigateur, sinon deux joueurs ne se voient pas au même endroit. Le même calcul tourne donc des deux côtés, et côté serveur il n'y a rien à afficher : c'est le jeu qui mène le temps, pas le moteur.
 
-**Ce qu'il fallait vraiment, c'est dessiner beaucoup, sans jamais accrocher.** Une salle, c'est des dizaines de décors animés, les avatars et leurs bulles, une teinte de jour ou de nuit posée sur toute l'image, la pluie ou la neige par-dessus. PixiJS regroupe de lui-même les sprites en un minimum d'échanges avec la carte graphique, garde en mémoire l'image d'un personnage une fois recoloré au lieu de la refaire à chaque image, exécute les filtres sur la carte graphique et a un conteneur dédié aux nuées de particules. C'est exactement la charge de ce jeu.
+Reste la quatrième pièce : dessiner. Et c'est exactement ce qu'est PixiJS, un moteur de rendu 2D et rien d'autre. Aucun système à éteindre, aucune boucle à contourner, tout le temps d'une image pour le jeu.
+
+**Et il dessine ce dont ce jeu a besoin.** Une salle, c'est des dizaines de décors animés, les avatars et leurs bulles, une teinte de jour ou de nuit posée sur toute l'image, la pluie ou la neige par-dessus. Pixi regroupe les sprites de lui-même en un minimum d'échanges avec la carte graphique, garde en mémoire l'image d'un personnage une fois recoloré plutôt que de la refaire à chaque image, exécute les filtres sur la carte graphique, et a un conteneur dédié aux nuées de particules.
 
 Le résultat se mesure : dans la salle la plus animée du monde, à quatre joueurs, sur un écran à deux fois la définition, une image prend 16,7 ms en médiane et 16,8 ms au 95e centile. La cadence est plafonnée à 60 images par seconde par l'écran, et le jeu ne descend pas en dessous : aucune image sautée sur 490 relevées (mesuré le 28 août 2026, Chrome, rendu WebGL).
 
-Restait le poids : le fichier publié de Phaser 3.90 pèse 310 Ko compressés, celui de PixiJS 8.20 en pèse 226 (mesuré le 28 août 2026). L'écart est modeste, mais il paie des systèmes inutilisés. Rien de tout cela ne dit que Phaser dessinerait moins bien : il s'appuie lui aussi sur WebGL. Il dit qu'ici, l'essentiel du jeu était déjà écrit, et qu'il ne restait à choisir qu'un moteur d'affichage.
+Le poids va dans le même sens : le fichier publié de Phaser 3.90 pèse 310 Ko compressés, celui de PixiJS 8.20 en pèse 226 (mesuré le 28 août 2026), et cet écart paie des systèmes qui seraient restés éteints. Rien de tout cela ne dit que Phaser dessinerait moins bien, il s'appuie lui aussi sur WebGL : le choix vient de ce qu'il restait à faire, un moteur de rendu et pas un moteur de jeu.
 
 Les détails d'implémentation du moteur, du serveur et de l'infrastructure ne sont pas publiés.
 
