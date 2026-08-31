@@ -185,7 +185,7 @@ Le projet ne se présente pas comme un Blablaland officiel, et ne cherche ni à 
 
 ## Statut
 
-Projet personnel, en développement actif depuis fin juin 2026. Un aperçu est accessible en ligne sur [blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/) : c'est une démonstration technique, qui peut changer ou fermer sans préavis, et non un service. Le jeu n'est pas distribué.
+Projet personnel, en développement actif depuis fin juin 2026. Le projet n'est pas exploité comme un serveur public permanent. Un aperçu jouable est disponible à des fins de démonstration et de test, sur [blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/).
 
 Ce dépôt est une vitrine : il documente le projet, son évolution et ses capacités techniques. Le code source est actuellement privé et n'est pas distribué par ce dépôt. Le jeu, son serveur, son site et ses outils ne sont placés sous aucune licence de redistribution.
 
