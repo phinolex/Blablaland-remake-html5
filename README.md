@@ -56,14 +56,14 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 **Une vie sociale.** Amis, groupes de discussion, cadeaux envoyés depuis la salle, unions entre joueurs, échanges d'objets au comptoir ou à la machine, tombola. Chaque don et chaque échange passe par un registre.
 
-**Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Unbla, les échecs, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
+**Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Unbla, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
 
 | | |
 |---|---|
 | ![Tic Tac Boom au Manoir : la bombe passe de joueur en joueur, chacun tape un mot qui contient la syllabe](media/animations/jeu-tictacboom.webp) | ![Une partie d'Unbla au Cimetière : les cartes jouables s'allument, on pose, on pioche, on choisit la couleur](media/animations/jeu-unbla.webp) |
 | **Tic Tac Boom.** Une syllabe, un mot, et la bombe passe au suivant avant d'exploser. | **Unbla.** Le jeu de cartes à quatre, joué en plein milieu de la salle. |
-| ![Une partie d'échecs contre le Shérif](media/animations/jeu-echecs.webp) | ![Le chariot du Manoir : la course sur les rails, les sauts, les fantômes abattus en route](media/animations/jeu-chariot.webp) |
-| **Les échecs.** On défie un joueur, ou un personnage du jeu à sa mesure. | **Le chariot du Manoir.** Une course sur rails : sauter les trous, tirer sur les fantômes. |
+| ![Blind Dessin au Manoir : un sapin dessiné en couleurs que Nino devine, puis le bonhomme de neige de Lila s'affiche au-dessus de sa tête, dans la salle](media/animations/jeu-blind-dessin.webp) | ![Le chariot du Manoir : la course sur les rails, les sauts, les fantômes abattus en route](media/animations/jeu-chariot.webp) |
+| **Blind Dessin.** L'un dessine, les autres devinent ; le dessin s'affiche au-dessus de sa tête, dans la salle. | **Le chariot du Manoir.** Une course sur rails : sauter les trous, tirer sur les fantômes. |
 
 **Le Donjon.** Un jeu d'action à part entière, seul ou à quatre : on choisit son héros (Paladin, Elfe, Mage, Aventurier…), on descend de salle en salle, on frappe, on pare, on esquive, jusqu'aux boss. Trois modes, trois façons de jouer.
 
@@ -114,7 +114,7 @@ Comptés sur les fichiers du projet le 28 août 2026.
 | 289 | pouvoirs |
 | 15 | packs de smileys |
 | 45 | personnages non joueurs avec un dialogue |
-| 18 | mini-jeux, chacun avec son module côté serveur |
+| 17 | mini-jeux, chacun avec son module côté serveur |
 | 18 | ateliers no-code |
 | 189 | fichiers de tests automatisés |
 | ≈ 450 000 | lignes de TypeScript et de Vue, hors dépendances et hors assets |
