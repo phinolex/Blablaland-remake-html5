@@ -42,6 +42,10 @@ Ce que le joueur retrouve :
 | ![Le Cimetière sous la neige](media/screenshots/jeu-cimetiere.webp) | ![L'entrée du Donjon](media/screenshots/jeu-donjon-entree.webp) |
 | Le Cimetière, la sortie des Damnés : Maraudeur, Damnée, Damné costumé. | L'entrée du Donjon : Paladin, Elfe, Mage et Aventurière avant la descente. |
 
+**Des bulles qui ont du style.** Chaque joueur choisit sa bulle de tchat (Nuit de Noël, Cristal de glace, Magie de Noël…) et peut répondre par un GIF, cherché sans quitter la salle : il s'affiche au-dessus de sa tête comme un message.
+
+![Au Manoir sous la neige, trois joueurs se parlent : bulles de Noël et de glace, puis un GIF de bonhomme de neige envoyé dans le tchat](media/animations/tchat-bulles-gif.webp)
+
 ## Plus qu'un simple remake
 
 Reproduire Blablaland était le point de départ. La plus grande partie du travail est ce qui n'existait pas.
@@ -52,11 +56,21 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 **Une vie sociale.** Amis, groupes de discussion, cadeaux envoyés depuis la salle, unions entre joueurs, échanges d'objets au comptoir ou à la machine, tombola. Chaque don et chaque échange passe par un registre.
 
-**Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
+**Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Unbla, les échecs, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
 
-**Le Donjon.** Un jeu d'action à part entière, seul ou à quatre : on choisit son héros (Paladin, Elfe, Mage, Aventurier…), on descend de salle en salle, on frappe, on pare, on esquive, jusqu'aux boss. Trois modes : Classique, Nouvelle (élan, saut au mur, monstres qui chargent) et Dédale, un donjon à explorer.
+| | |
+|---|---|
+| ![Tic Tac Boom au Manoir : la bombe passe de joueur en joueur, chacun tape un mot qui contient la syllabe](media/animations/jeu-tictacboom.webp) | ![Une partie d'Unbla au Cimetière : les cartes jouables s'allument, on pose, on pioche, on choisit la couleur](media/animations/jeu-unbla.webp) |
+| **Tic Tac Boom.** Une syllabe, un mot, et la bombe passe au suivant avant d'exploser. | **Unbla.** Le jeu de cartes à quatre, joué en plein milieu de la salle. |
+| ![Une partie d'échecs contre le Shérif](media/animations/jeu-echecs.webp) | ![Le chariot du Manoir : la course sur les rails, les sauts, les fantômes abattus en route](media/animations/jeu-chariot.webp) |
+| **Les échecs.** On défie un joueur, ou un personnage du jeu à sa mesure. | **Le chariot du Manoir.** Une course sur rails : sauter les trous, tirer sur les fantômes. |
 
-![Une partie de Donjon avec le Paladin : la course, les coups d'épée, le bouclier qui pare, les gobelins](media/animations/jeu-donjon.gif)
+**Le Donjon.** Un jeu d'action à part entière, seul ou à quatre : on choisit son héros (Paladin, Elfe, Mage, Aventurier…), on descend de salle en salle, on frappe, on pare, on esquive, jusqu'aux boss. Trois modes, trois façons de jouer.
+
+| | | |
+|---|---|---|
+| ![Le mode Classique avec une Damnée : les salles s'enchaînent, chaque monstre tombe en quelques coups](media/animations/donjon-classique.webp) | ![Le mode Nouvelle : un groupe de chevaliers, l'élan, le saut au mur](media/animations/donjon-nouvelle.webp) | ![Le Dédale avec le Paladin : la herse qui se lève, puis la parade au bon moment et la riposte](media/animations/donjon-dedale.webp) |
+| **Classique.** Le Donjon tel qu'on le connaît : on avance, on frappe, on ramasse. | **Nouvelle.** Élan, saut au mur et monstres qui chargent. | **Dédale.** Un château à explorer, où l'on pare au bon moment pour riposter. |
 
 | | |
 |---|---|
@@ -69,9 +83,9 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 Le jeu n'est pas seulement joué, il est fabriqué. Dix-huit ateliers no-code, dans le site, écrivent les fichiers que le jeu relit sans redémarrer. Ce n'est pas un jeu avec un éditeur en bonus : c'est une chaîne de production de contenu, pensée pour que quelqu'un qui dessine, sans écrire une ligne de code, puisse poser une salle, un personnage ou un pouvoir dans le jeu.
 
-![Le Map Studio sur le Manoir : un trait de plateforme au pinceau, un calque choisi, un zoom](media/animations/studio-map.webp)
+![Le Manoir monté de zéro dans le Map Studio : le décor posé calque par calque, le sol tracé au pinceau puis rempli d'un geste, le point de départ, le passage en hiver, et le personnage qui marche aussitôt sur le sol peint](media/animations/studio-creation.webp)
 
-**Le Map Studio.** On peint le sol, l'eau et les prises d'escalade au pinceau, on empile les décors en calques, on pose les sorties vers les salles voisines, les téléporteurs et les personnages, puis on teste dans le jeu en un clic. Les comportements (ce qui tue, ce qui pousse, ce qui téléporte, ce qui bouge sur une timeline) se règlent en phrases plutôt qu'en champs techniques.
+**Le Map Studio.** On peint le sol, l'eau et les prises d'escalade au pinceau, on empile les décors en calques, on pose les sorties vers les salles voisines, les téléporteurs et les personnages, puis on teste dans le jeu en un clic : « Jouer ici » fait apparaître son personnage dans l'éditeur, et on continue de modifier pendant qu'il marche. Les comportements (ce qui tue, ce qui pousse, ce qui téléporte, ce qui bouge sur une timeline) se règlent en phrases plutôt qu'en champs techniques.
 
 ![Le Map Studio sur le Manoir : la collision en surcouche, les sorties vers la Cabane et le Cimetière, la liste des calques](media/screenshots/studio-map-manoir.webp)
 
@@ -100,7 +114,7 @@ Comptés sur les fichiers du projet le 28 août 2026.
 | 289 | pouvoirs |
 | 15 | packs de smileys |
 | 45 | personnages non joueurs avec un dialogue |
-| 16 | mini-jeux, chacun avec son module côté serveur |
+| 18 | mini-jeux, chacun avec son module côté serveur |
 | 18 | ateliers no-code |
 | 189 | fichiers de tests automatisés |
 | ≈ 450 000 | lignes de TypeScript et de Vue, hors dépendances et hors assets |
