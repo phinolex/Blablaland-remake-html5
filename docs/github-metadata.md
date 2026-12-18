@@ -16,7 +16,7 @@ Variante anglaise, si le champ doit servir hors francophonie :
 
 ## Site web (champ « Website »)
 
-`https://blablalandremake.phinolex.com/` — l'aperçu en ligne, déjà lié depuis le README. Le champ « Website » du dépôt l'affiche à côté de la description et compte parmi les métadonnées lues par les moteurs de recherche.
+`https://blablaremake.phinolex.com/` — l'aperçu en ligne, déjà lié depuis le README. Le champ « Website » du dépôt l'affiche à côté de la description et compte parmi les métadonnées lues par les moteurs de recherche.
 
 ## Topics
 
@@ -48,7 +48,7 @@ map-editor
 ## Commandes, une fois `gh auth login` fait
 
 ```sh
-gh repo edit phinolex/Blablaland-remake-html5   --homepage "https://blablalandremake.phinolex.com/"   --add-topic blablaland,blablaland-remake,blablaland-html5,browser-game,html5-game,web-game,virtual-world,social-game,flash-remake,pixijs,typescript,nuxt,websocket,map-editor
+gh repo edit phinolex/Blablaland-remake-html5   --homepage "https://blablaremake.phinolex.com/"   --add-topic blablaland,blablaland-remake,blablaland-html5,browser-game,html5-game,web-game,virtual-world,social-game,flash-remake,pixijs,typescript,nuxt,websocket,map-editor
 ```
 
 ## Réglages conseillés

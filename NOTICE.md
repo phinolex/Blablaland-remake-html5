@@ -6,7 +6,7 @@
 
 **Unofficial fan-made technical showcase. Not affiliated with, endorsed by, or presented as an official Blablaland project.**
 
-"Blablaland Remake HTML5" is the working name of this personal, unofficial project. The name is not presented as an official Blablaland brand, nor as a product approved by its rights holders.
+"Blablaremake HTML5" is the working name of this personal, unofficial project. The name is not presented as an official Blablaland brand, nor as a product approved by its rights holders.
 
 ## Project intent
 
@@ -48,7 +48,7 @@ Historical authors, contributors or rights holders who wish to request a correct
 
 **Vitrine technique non officielle, réalisée par un fan. Ce projet n'est ni affilié à Blablaland, ni approuvé par ses ayants droit, ni présenté comme un projet officiel.**
 
-« Blablaland Remake HTML5 » est le nom de travail de ce projet personnel et non officiel. Ce nom n'est pas présenté comme une marque officielle de Blablaland ni comme un produit approuvé par ses détenteurs de droits.
+« Blablaremake HTML5 » est le nom de travail de ce projet personnel et non officiel. Ce nom n'est pas présenté comme une marque officielle de Blablaland ni comme un produit approuvé par ses détenteurs de droits.
 
 ## Intention du projet
 

@@ -100,16 +100,3 @@ Un second éditeur de salles, plus léger, est embarqué dans le jeu lui-même.
 ## Taille
 
 Environ 450 000 lignes de TypeScript et de Vue, hors dépendances et hors assets, réparties entre le client de jeu, le serveur de jeu, le paquet partagé (protocole, physique, configurations) et le site.
-
-## Galerie complémentaire
-
-Captures qui n'ont pas trouvé leur place dans le README, gardées ici pour la complétude.
-
-| | |
-|---|---|
-| ![Le Map Studio sur la salle Accueil](../media/screenshots/studio-map-accueil.webp) | ![Le Map Studio sur l'Île Tortue](../media/screenshots/studio-map-ile-tortue.webp) |
-| Map Studio, salle Accueil : 62 calques visuels, 5 zones, sorties vers les salles voisines. | Map Studio, Île Tortue : l'eau peinte en collision, la sortie vers la salle Tortue. |
-| ![L'éditeur de son](../media/screenshots/studio-son.webp) | ![L'éditeur de saisons](../media/screenshots/studio-saisons.webp) |
-| L'éditeur de son : bibliothèque, mélange par salle, réglage d'une piste. | L'éditeur de saisons : dates, jeux classés, titres et récompenses. |
-| ![L'éditeur de mini-jeux](../media/screenshots/studio-mini-jeux.webp) | ![Le composeur du forum](../media/screenshots/site-forum-composer.webp) |
-| L'éditeur de mini-jeux : pyramide, chariot, pince, bataille navale. | Le composeur du forum : titre, catégorie, éditeur riche. |

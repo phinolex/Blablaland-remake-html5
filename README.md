@@ -1,18 +1,18 @@
-# Blablaland Remake HTML5
+# Blablaremake HTML5
 
-Blablaland, jouable directement dans le navigateur, sans Flash. Un remake technique non officiel du monde virtuel, reconstruit sur une stack web moderne, conçu et développé par **Phinolex**.
+Blablaremake : Blablaland, jouable directement dans le navigateur, sans Flash. Une démo technique non officielle du monde virtuel, reconstruite sur une stack web moderne, conçue et développée par **Phinolex**.
 
 *Unofficial fan-made technical showcase. Not affiliated with, endorsed by, or presented as an official Blablaland project.*
 
-### ▶ [Essayer l'aperçu — blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/)
+### ▶ [Essayer l'aperçu — blablaremake.phinolex.com](https://blablaremake.phinolex.com/)
 
 Le jeu tourne, dans le navigateur, sans rien installer. Un compte suffit pour entrer.
 
-![Le jeu dans le navigateur : la salle Accueil, le tchat, les smileys, l'inventaire et le classement sur un seul écran](media/screenshots/jeu-tableau-de-bord.webp)
+![Le Manoir sous la neige, en mode Noël : guirlandes sur les toits, trois joueurs en Fille du Froid, Lutine et Garçon du Froid](media/screenshots/jeu-manoir-noel.webp)
 
-[Aperçu en ligne](https://blablalandremake.phinolex.com/) · [Voir le jeu en mouvement](#jouable-directement-dans-le-navigateur) · [Les outils de création](#des-outils-de-création-intégrés) · [L'écosystème web](#un-écosystème-web-complet) · [Statut du projet](#statut)
+[Aperçu en ligne](https://blablaremake.phinolex.com/) · [Voir le jeu en mouvement](#jouable-directement-dans-le-navigateur) · [Les outils de création](#des-outils-de-création-intégrés) · [L'écosystème web](#un-écosystème-web-complet) · [Statut du projet](#statut)
 
-> **In English.** Blablaland Remake HTML5 is an unofficial fan remake of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server compatible with the historical binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. It runs in any modern browser, on desktop and phone, with no Flash and nothing to install: **[blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/)**. A personal project; the source code is private and this repository documents it.
+> **In English.** Blablaremake HTML5 is an unofficial technical demo of Blablaland, the French Flash virtual world, rebuilt as an HTML5 browser game: a PixiJS / TypeScript client, a TypeScript game server compatible with the historical binary protocol over WebSocket, a Nuxt community site and a set of no-code content editors. It runs in any modern browser, on desktop and phone, with no Flash and nothing to install: **[blablaremake.phinolex.com](https://blablaremake.phinolex.com/)**. A personal project; the source code is private and this repository documents it.
 
 ## Blablaland, mais sur une stack web moderne
 
@@ -20,7 +20,7 @@ Blablaland était un monde virtuel en Flash : des salles illustrées, un avatar 
 
 Ce projet reprend l'expérience historique et la réimplémente pour le navigateur d'aujourd'hui. Le rendu passe par WebGL avec PixiJS, le client et le serveur sont en TypeScript, le protocole historique a une implémentation compatible, vérifiée par des tests de référence, et les contenus des salles sont préparés une fois pour toutes au moment du build. À l'exécution, il n'y a ni Flash, ni émulateur, ni plugin : une page web.
 
-![Marcher, sauter et discuter dans une salle, capture en jeu](media/animations/jeu-accueil.gif)
+![Le Manoir en mode Noël : on marche dans la neige, on ramasse un cadeau tombé du traîneau, on se souhaite joyeux Noël](media/animations/jeu-manoir.gif)
 
 ## Jouable directement dans le navigateur
 
@@ -37,14 +37,10 @@ Ce que le joueur retrouve :
 - 45 personnages non joueurs qui s'allument au survol et ouvrent un dialogue à pages ;
 - une carte du monde cliquable, une case par salle, qui sert aussi à retrouver ses amis.
 
-![Deux personnages se croisent dans la salle Accueil : Lila arrive, lance un salut et un smiley, Morgane répond](media/animations/jeu-salut.gif)
-
 | | |
 |---|---|
-| ![Île Tortue en plein jour](media/screenshots/jeu-ile-tortue.webp) | ![Le Phare à la nuit tombée](media/screenshots/jeu-phare-nuit.webp) |
-| L'Île Tortue, de jour. | Le Phare, la nuit. Le cycle jour et nuit est calculé par le serveur, le même pour tout le monde. |
-| ![La carte du monde ouverte en jeu](media/screenshots/jeu-carte-du-monde.webp) | ![La Plage des 3 Parasols de nuit](media/screenshots/jeu-plage-nuit.webp) |
-| La carte du monde, ouverte depuis le jeu. | La Plage des 3 Parasols, sous les étoiles. |
+| ![Le Cimetière sous la neige](media/screenshots/jeu-cimetiere.webp) | ![L'entrée du Donjon](media/screenshots/jeu-donjon-entree.webp) |
+| Le Cimetière, la sortie des Damnés : Maraudeur, Damnée, Damné costumé. | L'entrée du Donjon : Paladin, Elfe, Mage et Aventurière avant la descente. |
 
 ## Plus qu'un simple remake
 
@@ -58,52 +54,39 @@ Reproduire Blablaland était le point de départ. La plus grande partie du trava
 
 **Des mini-jeux, chacun avec son module côté serveur.** Bataille navale, Tic Tac Boom, Blind Dessin, la pêche, le Donjon, Battle Royale, Fury Tournament, Mysthoriä, la Pyramide, le chariot du Manoir, la machine à pince, le chaudron, la chasse au trésor, l'arène, l'Escouade, la nuit des monstres. Certains se jouent dans n'importe quelle salle, avec les gens présents, sans quitter le monde : la bombe de Tic Tac Boom passe d'un avatar à l'autre au-dessus du décor, et les mots se tapent dans le tchat habituel.
 
-![Une manche de Tic Tac Boom à deux dans la salle Accueil : la syllabe imposée, chacun répond dans le tchat, la bombe change de mains](media/animations/jeu-tic-tac-boom.gif)
+**Le Donjon.** Un jeu d'action à part entière, seul ou à quatre : on choisit son héros (Paladin, Elfe, Mage, Aventurier…), on descend de salle en salle, on frappe, on pare, on esquive, jusqu'aux boss. Trois modes : Classique, Nouvelle (élan, saut au mur, monstres qui chargent) et Dédale, un donjon à explorer.
 
-![La pêche : la canne, le lancer, la touche, le moulinet, et ce qui remonte, ici une vieille chaussette](media/animations/jeu-peche.gif)
-
-**Une modération outillée.** Une console en jeu, le miroir des conversations des mini-jeux, les signalements et une liste noire par joueur.
+![Une partie de Donjon avec le Paladin : la course, les coups d'épée, le bouclier qui pare, les gobelins](media/animations/jeu-donjon.gif)
 
 | | |
 |---|---|
-| ![Le tableau de quêtes](media/screenshots/site-missions.webp) | ![Les saisons](media/screenshots/site-saisons.webp) |
-| ![La boutique](media/screenshots/site-boutique.webp) | ![Les échanges](media/screenshots/site-echanges.webp) |
+| ![La fenêtre d'entrée du Donjon](media/screenshots/jeu-donjon-fenetre.webp) | ![Une salle du Donjon](media/screenshots/jeu-donjon-partie.webp) |
+| La fenêtre d'entrée : le héros, ses cœurs, son pouvoir, le groupe, les trois modes et les talents. | Dans le Donjon : les cœurs, le pouvoir spécial et les monstres de la salle. |
+
+**Une modération outillée.** Une console en jeu, le miroir des conversations des mini-jeux, les signalements et une liste noire par joueur.
 
 ## Des outils de création intégrés
 
 Le jeu n'est pas seulement joué, il est fabriqué. Dix-huit ateliers no-code, dans le site, écrivent les fichiers que le jeu relit sans redémarrer. Ce n'est pas un jeu avec un éditeur en bonus : c'est une chaîne de production de contenu, pensée pour que quelqu'un qui dessine, sans écrire une ligne de code, puisse poser une salle, un personnage ou un pouvoir dans le jeu.
 
-![Le Map Studio : les outils de dessin, les décors de la salle, la liste des calques](media/animations/studio-map.webp)
+![Le Map Studio sur le Manoir : un trait de plateforme au pinceau, un calque choisi, un zoom](media/animations/studio-map.webp)
 
 **Le Map Studio.** On peint le sol, l'eau et les prises d'escalade au pinceau, on empile les décors en calques, on pose les sorties vers les salles voisines, les téléporteurs et les personnages, puis on teste dans le jeu en un clic. Les comportements (ce qui tue, ce qui pousse, ce qui téléporte, ce qui bouge sur une timeline) se règlent en phrases plutôt qu'en champs techniques.
 
-![Le Map Studio sur la salle Trésor](media/screenshots/studio-map-tresor.webp)
+![Le Map Studio sur le Manoir : la collision en surcouche, les sorties vers la Cabane et le Cimetière, la liste des calques](media/screenshots/studio-map-manoir.webp)
+
+| | |
+|---|---|
+| ![Le Map Studio sur la Maison Pain d'épices](media/screenshots/studio-map-pain-d-epices.webp) | ![Le Map Studio sur la Cabane](media/screenshots/studio-map-cabane.webp) |
+| La Maison Pain d'épices : ses bonbons animés, un calque chacun. | La Cabane, entre le Donjon et le Manoir. |
 
 **La carte du monde et les connexions.** Le plateau que les joueurs ouvrent en jeu se réorganise à la souris, une tuile par salle, un monde par onglet. Un graphe à part montre les 437 salles et leurs 1 054 passages, et signale en rouge les portes qui ne mènent nulle part.
 
-| | |
-|---|---|
-| ![L'éditeur de la carte du monde](media/screenshots/studio-carte-du-monde.webp) | ![Le graphe des connexions entre salles](media/screenshots/studio-connexions.webp) |
-
 **Les autres ateliers.** Un Skin Studio pour les 677 personnages, leurs zones de couleur et leurs poses animées. Un atelier de smileys, avec un calque animé par élément. Un éditeur de pouvoirs qui assemble un pouvoir en trois briques et traduit le résultat en clair. Un éditeur de personnages non joueurs et de leurs dialogues. Un éditeur de son, avec une bibliothèque, une table de mélange par salle et un curseur d'heure pour faire céder les cigales aux grillons. Et un atelier par système : mini-jeux, saisons, cadeaux, chaudron, spectacles, aéro, calendrier de l'avent, Battle Royale, Fury, nuit des monstres.
-
-| | |
-|---|---|
-| ![Le Skin Studio](media/screenshots/studio-skins.webp) | ![L'atelier de smileys](media/screenshots/studio-smileys.webp) |
-| ![L'éditeur de pouvoirs](media/screenshots/studio-pouvoirs.webp) | ![L'éditeur de personnages non joueurs](media/screenshots/studio-pnj.webp) |
-
-![L'accueil du studio et ses dix-huit ateliers](media/screenshots/studio-accueil.webp)
 
 ## Un écosystème web complet
 
 Autour du jeu, un site : compte et connexion unique vers le jeu, profil avec une page personnelle à décorer, classements, forum, amis, boutique, missions, saisons, cadeaux, échanges, calendrier de l'avent, tournois, et une page qui publie ce que le projet coûte chaque mois.
-
-![Profil, classement et forum](media/animations/site-ecosysteme.gif)
-
-| | |
-|---|---|
-| ![La page d'accueil](media/screenshots/site-accueil-public.webp) | ![L'accueil une fois connecté](media/screenshots/site-accueil-connecte.webp) |
-| ![Le profil](media/screenshots/site-profil.webp) | ![Le classement](media/screenshots/site-classement.webp) |
 
 ## Quelques chiffres
 
@@ -179,13 +162,13 @@ Projet inspiré du Blablaland original et du travail de ses créateurs, artistes
 
 ## Intention du projet
 
-Blablaland Remake HTML5 est une initiative personnelle et non officielle, née de l'envie de contribuer à la communauté Blablaland et d'explorer ce que l'expérience aurait pu devenir avec les technologies web d'aujourd'hui.
+Blablaremake HTML5 est une démo technique, une initiative personnelle et non officielle, née de l'envie de contribuer à la communauté Blablaland et d'explorer ce que l'expérience aurait pu devenir avec les technologies web d'aujourd'hui.
 
 Le projet ne se présente pas comme un Blablaland officiel, et ne cherche ni à dévaloriser ni à remplacer les projets communautaires existants. Cette vitrine documente un travail technique indépendant, et rend hommage au jeu, à ses créateurs historiques et à la communauté qui continue de le faire vivre.
 
 ## Statut
 
-Projet personnel, en développement actif depuis fin juin 2026. Le projet n'est pas exploité comme un serveur public permanent. Un aperçu jouable est disponible à des fins de démonstration et de test, sur [blablalandremake.phinolex.com](https://blablalandremake.phinolex.com/).
+Projet personnel, en développement actif depuis fin juin 2026. Blablaremake est une démo technique : ce que Blablaland aurait pu devenir avec les technologies web d'aujourd'hui. Le projet n'est pas exploité comme un serveur public permanent. Un aperçu jouable est disponible à des fins de démonstration et de test, sur [blablaremake.phinolex.com](https://blablaremake.phinolex.com/).
 
 Ce dépôt est une vitrine : il documente le projet, son évolution et ses capacités techniques. Le code source est actuellement privé et n'est pas distribué par ce dépôt. Le jeu, son serveur, son site et ses outils ne sont placés sous aucune licence de redistribution.
 
